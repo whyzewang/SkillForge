@@ -6,6 +6,14 @@
   "main": "./out/main/index.js",
   "license": "MIT",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whyzewang/SkillForge.git"
+  },
+  "homepage": "https://github.com/whyzewang/SkillForge#readme",
+  "bugs": {
+    "url": "https://github.com/whyzewang/SkillForge/issues"
+  },
   "scripts": {
     "postinstall": "install-electron",
     "dev": "electron-vite dev",
