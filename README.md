@@ -76,7 +76,7 @@ $env:ELECTRON_BUILDER_BINARIES_MIRROR="https://npmmirror.com/mirrors/electron-bu
 npm run dist
 ```
 
-> 注意：v1.1 产物未做代码签名，Windows SmartScreen 可能提示「未知发布者」。这是未签名应用的正常现象，不影响本地使用。
+> 注意：v1.1.0 产物未做代码签名，Windows SmartScreen 可能提示「未知发布者」。这是未签名应用的正常现象，不影响本地使用。
 
 ## 数据与备份
 
@@ -191,8 +191,17 @@ resources/     游戏配置与示例技能库
 - 主题使用语义化 CSS 令牌，支持跟随系统 / 浅色 / 深色。
 - 所有游戏数值配置化，方便后续调整。
 
+### 版本与发布
 
-## v1.1 范围
+版本号以 `package.json` 的 `version` 为唯一来源，遵循语义化版本 `MAJOR.MINOR.PATCH`：
+
+- 文档与发布说明使用完整的 `vX.Y.Z`（如 `v1.1.0`），不省略补丁号。
+- 每次发布前：更新 `CHANGELOG.md`（把 `Unreleased` 改为对应版本与日期），执行 `npm version <x.y.z> --no-git-tag-version`，再运行 `npm run typecheck && npm test`。
+- 发布提交使用 `chore(release): vX.Y.Z`，并打同名标签 `vX.Y.Z`；安装包文件名由 `package.json` 版本自动生成。
+- 应用内版本通过 `app.getVersion()` 读取，不在代码中硬编码版本号。
+
+
+## v1.1.0 范围
 
 已包含：AI 学习分析、逐项确认、AI 领域规划、AI 节点草稿、双主题、核心点亮闭环、领域 / 节点 / 关系增删改、示例库、关系图、等级 / Streak / 成就、JSON 导入导出、本地兜底。
 

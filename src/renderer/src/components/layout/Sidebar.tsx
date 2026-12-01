@@ -62,7 +62,7 @@ export function Sidebar(): React.JSX.Element {
         <p className="text-[11px] leading-5 text-fg-subtle">
           本地优先 · 数据保存在你的电脑上
         </p>
-        <p className="text-[10px] text-fg-subtle">v{appVersion || '0.1.0'}</p>
+        <p className="text-[10px] text-fg-subtle">v{appVersion || '—'}</p>
       </div>
     </aside>
   )

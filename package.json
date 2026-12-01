@@ -1,6 +1,6 @@
 {
   "name": "skillforge",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "description": "本地优先的游戏化个人技能点亮工具",
   "author": "SkillForge contributors",
   "main": "./out/main/index.js",

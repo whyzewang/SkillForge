@@ -122,7 +122,7 @@ export function Settings(): React.JSX.Element {
       <section className="rounded-2xl border border-line bg-surface p-5">
         <h2 className="text-sm font-semibold text-fg">关于</h2>
         <div className="mt-2 space-y-1 text-xs leading-6 text-fg-muted">
-          <p>SkillForge v{appVersion || '0.1.0'} · 本地优先的开源技能点亮工具</p>
+          <p>SkillForge v{appVersion || '—'} · 本地优先的开源技能点亮工具</p>
           <p>数据只保存在本机；没有账号、没有云同步。</p>
           <p className="flex items-center gap-1 text-fg-subtle">
             <Check className="h-3.5 w-3.5 text-success" />
