@@ -4,7 +4,7 @@
 
 SkillForge 是一个**本地优先、开源、游戏化**的个人技能点亮工具。用一句话记录学习内容，AI 自动分析你学了什么、匹配已有技能节点，并推荐点亮哪个节点；没有合适节点时，AI 会提出新建节点甚至完整规划一个新领域。你确认后点亮并获得 XP，通过等级、连续天数、成就和领域通关，把长期提升变成即时可见的正反馈。
 
-- 数据全部保存在本机，可导出 / 导入
+- 数据全部保存在本地，可导出 / 导入
 - AI 主导分析；关闭 AI 后仍可使用本地匹配与手动模式
 - 支持跟随系统 / 浅色 / 深色三态主题
 - AI 只给提案，创建与点亮都必须由你确认
@@ -25,7 +25,7 @@ SkillForge 是一个**本地优先、开源、游戏化**的个人技能点亮�
 
 ## 快速开始
 
-要求：Node.js 20+（开发环境使用 Node 24）、npm。
+要求：Node.js 20+、npm。
 
 ```bash
 npm install
@@ -76,7 +76,7 @@ $env:ELECTRON_BUILDER_BINARIES_MIRROR="https://npmmirror.com/mirrors/electron-bu
 npm run dist
 ```
 
-> 注意：v1.1.0 产物未做代码签名，Windows SmartScreen 可能提示「未知发布者」。这是未签名应用的正常现象，不影响本地使用。
+> 首次运行如出现 Windows SmartScreen「未知发布者」提示，点击「更多信息 → 仍要运行」即可。
 
 ## 数据与备份
 
@@ -120,7 +120,7 @@ npm run dist
 - AI 未配置、超时、返回非法 JSON 时自动回退本地匹配，并保留手动入口。
 - AI 建议在节点详情中改为按需请求，避免每次打开都产生调用。
 
-API Key 通过 Electron `safeStorage`（Windows DPAPI）加密保存在本机，不会写入学习数据，也不会随导出备份泄露；AI 请求在主进程发出，渲染进程拿不到 Key。
+API Key 通过 Electron `safeStorage`（Windows DPAPI）加密保存在本地，不会写入学习数据，也不会随导出备份泄露；AI 请求在主进程发出，渲染进程拿不到 Key。
 
 ## 主题
 
@@ -170,42 +170,27 @@ node scripts/mock-ai-server.mjs
 然后在设置中填写 Base URL `http://127.0.0.1:8787/v1`、任意模型名与任意 Key。
 mock 支持学习分析、领域规划、节点草稿；设置 `MOCK_BAD_ONCE=1` 可模拟一次非法 JSON 以测试修复重试。
 
-目录结构：
+架构、数据流、测试与发布说明见 [docs/architecture.md](docs/architecture.md)。版本号以 `package.json` 为准，变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
-```text
-src/
-├─ main/       Electron 主进程：存储、IPC、AI、导入导出
-├─ preload/    安全桥接（contextBridge）
-├─ renderer/   React 界面
-└─ shared/     与运行时无关的纯逻辑：schema、游戏引擎、匹配、建议
-tests/unit/    核心逻辑单元测试
-resources/     游戏配置与示例技能库
-```
+## 路线图
 
-设计原则：
+以下方向在计划中，顺序和时间可能调整；欢迎在 Issues 中讨论优先级。
 
-- 主进程独占数据与密钥；渲染进程只读取快照并发命令。
-- AI 只产出提案；主进程的 `proposals.ts` 在单个事务里原子执行创建领域 / 节点 / 关系与点亮。
-- XP 来自只追加的活动流水；等级、Streak、通关状态全部派生，不重复存储。
-- 点亮与提案执行都幂等；重复确认不会重复加经验或重复创建。
-- 主题使用语义化 CSS 令牌，支持跟随系统 / 浅色 / 深色。
-- 所有游戏数值配置化，方便后续调整。
+- 视频链接解析：把视频内容整理为学习记录，再进入现有 AI 分析流程。
+- 学习统计与趋势：按领域、难度和时间查看点亮与 XP 变化。
+- 可选的云同步 / 多设备：在保持本地优先的前提下支持备份同步。
+- 关系图增强：跨领域前置关系与拖拽布局。
+- 分发体验：自动更新与代码签名。
 
-### 版本与发布
+## 反馈与贡献
 
-版本号以 `package.json` 的 `version` 为唯一来源，遵循语义化版本 `MAJOR.MINOR.PATCH`：
+遇到 Bug、有改进建议或想讨论路线图，欢迎在 [GitHub Issues](https://github.com/whyzewang/SkillForge/issues) 提出。
 
-- 文档与发布说明使用完整的 `vX.Y.Z`（如 `v1.1.0`），不省略补丁号。
-- 每次发布前：更新 `CHANGELOG.md`（把 `Unreleased` 改为对应版本与日期），执行 `npm version <x.y.z> --no-git-tag-version`，再运行 `npm run typecheck && npm test`。
-- 发布提交使用 `chore(release): vX.Y.Z`，并打同名标签 `vX.Y.Z`；安装包文件名由 `package.json` 版本自动生成。
-- 应用内版本通过 `app.getVersion()` 读取，不在代码中硬编码版本号。
+提交前请先搜索是否已有类似问题；Bug 请附上应用版本、操作系统与复现步骤。请勿在 Issue 中粘贴 API Key、访问令牌或包含个人学习数据的导出文件。
 
+## 开发说明
 
-## v1.1.0 范围
-
-已包含：AI 学习分析、逐项确认、AI 领域规划、AI 节点草稿、双主题、核心点亮闭环、领域 / 节点 / 关系增删改、示例库、关系图、等级 / Streak / 成就、JSON 导入导出、本地兜底。
-
-暂不包含：视频链接解析（输入契约已预留）、独立统计页、云同步、账号、跨领域前置关系、拖拽布局、自动更新与代码签名。
+本项目在开发过程中使用了 AI 辅助工具，用于代码草稿、文档整理和测试用例梳理。所有变更均经过人工审查、类型检查与自动化测试。
 
 ## 许可
 
