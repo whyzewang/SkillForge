@@ -1,0 +1,31 @@
+appId: com.skillforge.app
+productName: SkillForge
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: resources/game-config.json
+    to: game-config.json
+  - from: resources/sample-library.json
+    to: sample-library.json
+asar: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: SkillForge
+  installerLanguages:
+    - zh_CN
+  language: "2052"

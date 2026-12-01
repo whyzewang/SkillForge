@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "domains": [
+    {
+      "id": "dom_calc",
+      "title": "高等数学",
+      "description": "从极限到多元微积分的核心路径，适合同济高数体系。",
+      "icon": "sigma",
+      "color": "#D89B3C",
+      "sortOrder": 10
+    },
+    {
+      "id": "dom_python",
+      "title": "Python 编程",
+      "description": "从语法基础到小项目实战，建立可迁移的编程能力。",
+      "icon": "code",
+      "color": "#5B9BD5",
+      "sortOrder": 20
+    },
+    {
+      "id": "dom_writing",
+      "title": "英语写作",
+      "description": "从句子、段落到论证与修改，练习清晰的英文表达。",
+      "icon": "pen",
+      "color": "#7FB069",
+      "sortOrder": 30
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_calc_limits",
+      "domainId": "dom_calc",
+      "title": "函数与极限",
+      "aliases": [
+        "极限",
+        "高数第一章",
+        "高等数学第一章",
+        "同济高数第一章",
+        "同济大学高等数学第一章"
+      ],
+      "description": "数列极限、函数极限与连续性的基础，是高数整门课的起点。",
+      "icon": "sigma",
+      "difficulty": "easy",
+      "xp": 10,
+      "stage": "beginner"
+    },
+    {
+      "id": "node_calc_derivative",
+      "domainId": "dom_calc",
+      "title": "导数与微分",
+      "aliases": ["导数", "微分", "求导", "高数第二章"],
+      "description": "理解导数作为变化率与切线斜率的含义，掌握常见求导法则。",
+      "icon": "sigma",
+      "difficulty": "easy",
+      "xp": 10,
+      "stage": "beginner"
+    },
+    {
+      "id": "node_calc_mvt",
+      "domainId": "dom_calc",
+      "title": "中值定理",
+      "aliases": ["中值定理", "拉格朗日中值定理", "洛尔定理", "柯西中值定理"],
+      "description": "掌握洛尔、拉格朗日与柯西中值定理，理解它们与单调性的联系。",
+      "icon": "sigma",
+      "difficulty": "medium",
+      "xp": 25,
+      "stage": "elementary"
+    },
+    {
+      "id": "node_calc_integral",
+      "domainId": "dom_calc",
+      "title": "不定积分与定积分",
+      "aliases": ["积分", "不定积分", "定积分", "高数第三章"],
+      "description": "从原函数到定积分的几何意义，练习换元与分部积分。",
+      "icon": "sigma",
+      "difficulty": "medium",
+      "xp": 25,
+      "stage": "elementary"
+    },
+    {
+      "id": "node_calc_series",
+      "domainId": "dom_calc",
+      "title": "无穷级数",
+      "aliases": ["级数", "无穷级数", "泰勒级数", "幂级数"],
+      "description": "判断级数收敛性，理解泰勒展开与幂级数的应用。",
+      "icon": "sigma",
+      "difficulty": "hard",
+      "xp": 50,
+      "stage": "intermediate"
+    },
+    {
+      "id": "node_calc_multivariable",
+      "domainId": "dom_calc",
+      "title": "多元函数微积分",
+      "aliases": ["多元函数", "偏导数", "重积分", "多元微积分"],
+      "description": "把一元微积分推广到多元：偏导、全微分、重积分与几何应用。",
+      "icon": "sigma",
+      "difficulty": "hard",
+      "xp": 50,
+      "stage": "advanced"
+    },
+    {
+      "id": "node_calc_boss",
+      "domainId": "dom_calc",
+      "title": "高数综合应用",
+      "aliases": ["高数综合", "数学建模", "期末综合", "高数Boss"],
+      "description": "综合运用极限、导数、积分与级数解决应用题与建模问题。",
+      "icon": "trophy",
+      "difficulty": "boss",
+      "xp": 100,
+      "stage": "advanced"
+    },
+    {
+      "id": "node_py_basics",
+      "domainId": "dom_python",
+      "title": "Python 基础语法",
+      "aliases": ["python基础", "基础语法", "变量与类型", "python入门", "python"],
+      "description": "变量、数据类型、运算符与输入输出，建立第一份可运行的代码。",
+      "icon": "code",
+      "difficulty": "easy",
+      "xp": 10,
+      "stage": "beginner"
+    },
+    {
+      "id": "node_py_flow",
+      "domainId": "dom_python",
+      "title": "流程控制",
+      "aliases": ["if else", "条件判断", "循环", "for循环", "while循环"],
+      "description": "条件分支与循环，让程序根据不同情况做出选择。",
+      "icon": "code",
+      "difficulty": "easy",
+      "xp": 10,
+      "stage": "beginner"
+    },
+    {
+      "id": "node_py_functions",
+      "domainId": "dom_python",
+      "title": "函数",
+      "aliases": ["函数", "def", "参数", "返回值", "lambda"],
+      "description": "定义与调用函数，理解参数、返回值与作用域。",
+      "icon": "code",
+      "difficulty": "medium",
+      "xp": 25,
+      "stage": "elementary"
+    },
+    {
+      "id": "node_py_collections",
+      "domainId": "dom_python",
+      "title": "常用数据结构",
+      "aliases": ["列表", "字典", "元组", "集合", "list", "dict", "数据结构"],
+      "description": "熟练使用 list、dict、tuple、set 组织与处理数据。",
+      "icon": "code",
+      "difficulty": "medium",
+      "xp": 25,
+      "stage": "elementary"
+    },
+    {
+      "id": "node_py_files",
+      "domainId": "dom_python",
+      "title": "文件与异常",
+      "aliases": ["文件读写", "异常处理", "try except", "open函数"],
+      "description": "读写文件、处理编码问题，并用异常机制编写健壮的代码。",
+      "icon": "code",
+      "difficulty": "medium",
+      "xp": 25,
+      "stage": "intermediate"
+    },
+    {
+      "id": "node_py_oop",
+      "domainId": "dom_python",
+      "title": "类与对象",
+      "aliases": ["面向对象", "class", "类", "对象", "继承"],
+      "description": "用类封装数据与行为，理解继承、组合与多态。",
+      "icon": "code",
+      "difficulty": "hard",
+      "xp": 50,
+      "stage": "intermediate"
+    },
+    {
+      "id": "node_py_project",
+      "domainId": "dom_python",
+      "title": "小项目实战",
+      "aliases": ["项目实战", "小项目", "脚本", "爬虫小项目", "自动化脚本"],
+      "description": "把语法、函数与数据结构组合起来，完成一个可运行的小工具。",
+      "icon": "code",
+      "difficulty": "hard",
+      "xp": 50,
+      "stage": "advanced"
+    },
+    {
+      "id": "node_py_boss",
+      "domainId": "dom_python",
+      "title": "工程化综合项目",
+      "aliases": ["python项目", "工程化", "测试与打包", "pythonBoss"],
+      "description": "用模块、测试与打包把一个项目做成可维护、可分发的工程。",
+      "icon": "trophy",
+      "difficulty": "boss",
+      "xp": 100,
+      "stage": "advanced"
+    },
+    {
+      "id": "node_wr_sentence",
+      "domainId": "dom_writing",
+      "title": "句子结构",
+      "aliases": ["句子", "句型", "简单句", "复合句", "sentence structure"],
+      "description": "写出语法正确、主谓清晰的英文句子，避免中式表达。",
+      "icon": "pen",
+      "difficulty": "easy",
+      "xp": 10,
+      "stage": "beginner"
+    },
+    {
+      "id": "node_wr_paragraph",
+      "domainId": "dom_writing",
+      "title": "段落结构",
+      "aliases": ["段落", "主题句", "topic sentence", "支持句"],
+      "description": "用主题句 + 支持句 + 收束句组织一个完整段落。",
+      "icon": "pen",
+      "difficulty": "easy",
+      "xp": 10,
+      "stage": "beginner"
+    },
+    {
+      "id": "node_wr_transitions",
+      "domainId": "dom_writing",
+      "title": "衔接与过渡",
+      "aliases": ["过渡词", "连接词", "cohesion", "衔接"],
+      "description": "使用恰当的过渡词与指代，让段落之间自然衔接。",
+      "icon": "pen",
+      "difficulty": "medium",
+      "xp": 25,
+      "stage": "elementary"
+    },
+    {
+      "id": "node_wr_vocab",
+      "domainId": "dom_writing",
+      "title": "用词与风格",
+      "aliases": ["词汇", "用词", "风格", "academic writing", "学术写作"],
+      "description": "区分正式与口语化表达，练习准确、简洁的用词。",
+      "icon": "pen",
+      "difficulty": "medium",
+      "xp": 25,
+      "stage": "elementary"
+    },
+    {
+      "id": "node_wr_argument",
+      "domainId": "dom_writing",
+      "title": "论证与逻辑",
+      "aliases": ["论证", "论点", "论据", "逻辑", "argument"],
+      "description": "提出清晰论点，用证据支持，并处理可能的反驳。",
+      "icon": "pen",
+      "difficulty": "hard",
+      "xp": 50,
+      "stage": "intermediate"
+    },
+    {
+      "id": "node_wr_revision",
+      "domainId": "dom_writing",
+      "title": "修改与润色",
+      "aliases": ["修改", "润色", "proofreading", "editing", "改稿"],
+      "description": "从结构、句子到用词逐层修改，让文章更清晰有力。",
+      "icon": "pen",
+      "difficulty": "medium",
+      "xp": 25,
+      "stage": "advanced"
+    },
+    {
+      "id": "node_wr_boss",
+      "domainId": "dom_writing",
+      "title": "长篇写作与发表",
+      "aliases": ["长文写作", "essay", "学术写作", "写作Boss"],
+      "description": "完成一篇结构完整、论证充分的长文，并练习投稿与发表。",
+      "icon": "trophy",
+      "difficulty": "boss",
+      "xp": 100,
+      "stage": "advanced"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_calc_1",
+      "sourceNodeId": "node_calc_limits",
+      "targetNodeId": "node_calc_derivative",
+      "type": "prerequisite",
+      "note": "先理解极限，再学习导数。"
+    },
+    {
+      "id": "edge_calc_2",
+      "sourceNodeId": "node_calc_derivative",
+      "targetNodeId": "node_calc_mvt",
+      "type": "prerequisite",
+      "note": "中值定理依赖导数与连续性。"
+    },
+    {
+      "id": "edge_calc_3",
+      "sourceNodeId": "node_calc_derivative",
+      "targetNodeId": "node_calc_integral",
+      "type": "prerequisite",
+      "note": "微积分基本定理把导数与积分联系起来。"
+    },
+    {
+      "id": "edge_calc_4",
+      "sourceNodeId": "node_calc_mvt",
+      "targetNodeId": "node_calc_multivariable",
+      "type": "prerequisite",
+      "note": "多元微分中会反复使用一元中值定理。"
+    },
+    {
+      "id": "edge_calc_5",
+      "sourceNodeId": "node_calc_integral",
+      "targetNodeId": "node_calc_series",
+      "type": "prerequisite",
+      "note": "级数收敛与积分判别法相关。"
+    },
+    {
+      "id": "edge_calc_6",
+      "sourceNodeId": "node_calc_integral",
+      "targetNodeId": "node_calc_multivariable",
+      "type": "prerequisite",
+      "note": "重积分需要扎实的一元积分基础。"
+    },
+    {
+      "id": "edge_calc_7",
+      "sourceNodeId": "node_calc_series",
+      "targetNodeId": "node_calc_boss",
+      "type": "prerequisite",
+      "note": "综合题常结合级数展开。"
+    },
+    {
+      "id": "edge_calc_8",
+      "sourceNodeId": "node_calc_multivariable",
+      "targetNodeId": "node_calc_boss",
+      "type": "prerequisite",
+      "note": "Boss 综合题覆盖多元微积分。"
+    },
+    {
+      "id": "edge_calc_9",
+      "sourceNodeId": "node_calc_derivative",
+      "targetNodeId": "node_calc_integral",
+      "type": "related",
+      "note": "导数和积分是互逆的两条主线。"
+    },
+    {
+      "id": "edge_py_1",
+      "sourceNodeId": "node_py_basics",
+      "targetNodeId": "node_py_flow",
+      "type": "prerequisite",
+      "note": "先会写表达式，再学条件与循环。"
+    },
+    {
+      "id": "edge_py_2",
+      "sourceNodeId": "node_py_basics",
+      "targetNodeId": "node_py_functions",
+      "type": "prerequisite",
+      "note": "函数建立在变量与表达式之上。"
+    },
+    {
+      "id": "edge_py_3",
+      "sourceNodeId": "node_py_flow",
+      "targetNodeId": "node_py_collections",
+      "type": "prerequisite",
+      "note": "遍历和过滤数据结构需要循环。"
+    },
+    {
+      "id": "edge_py_4",
+      "sourceNodeId": "node_py_functions",
+      "targetNodeId": "node_py_collections",
+      "type": "prerequisite",
+      "note": "常用内置函数会操作列表与字典。"
+    },
+    {
+      "id": "edge_py_5",
+      "sourceNodeId": "node_py_functions",
+      "targetNodeId": "node_py_files",
+      "type": "prerequisite",
+      "note": "文件处理通常封装成函数。"
+    },
+    {
+      "id": "edge_py_6",
+      "sourceNodeId": "node_py_collections",
+      "targetNodeId": "node_py_oop",
+      "type": "prerequisite",
+      "note": "类的实例属性大量使用字典与列表。"
+    },
+    {
+      "id": "edge_py_7",
+      "sourceNodeId": "node_py_files",
+      "targetNodeId": "node_py_project",
+      "type": "prerequisite",
+      "note": "小项目往往需要读写数据文件。"
+    },
+    {
+      "id": "edge_py_8",
+      "sourceNodeId": "node_py_oop",
+      "targetNodeId": "node_py_project",
+      "type": "prerequisite",
+      "note": "用类组织项目代码。"
+    },
+    {
+      "id": "edge_py_9",
+      "sourceNodeId": "node_py_project",
+      "targetNodeId": "node_py_boss",
+      "type": "prerequisite",
+      "note": "先完成小项目，再挑战工程化。"
+    },
+    {
+      "id": "edge_py_10",
+      "sourceNodeId": "node_py_flow",
+      "targetNodeId": "node_py_functions",
+      "type": "related",
+      "note": "函数内部同样使用条件与循环。"
+    },
+    {
+      "id": "edge_wr_1",
+      "sourceNodeId": "node_wr_sentence",
+      "targetNodeId": "node_wr_paragraph",
+      "type": "prerequisite",
+      "note": "段落由句子组成。"
+    },
+    {
+      "id": "edge_wr_2",
+      "sourceNodeId": "node_wr_paragraph",
+      "targetNodeId": "node_wr_transitions",
+      "type": "prerequisite",
+      "note": "先写好段落，再处理段间衔接。"
+    },
+    {
+      "id": "edge_wr_3",
+      "sourceNodeId": "node_wr_transitions",
+      "targetNodeId": "node_wr_argument",
+      "type": "prerequisite",
+      "note": "论证需要清晰的逻辑连接。"
+    },
+    {
+      "id": "edge_wr_4",
+      "sourceNodeId": "node_wr_paragraph",
+      "targetNodeId": "node_wr_vocab",
+      "type": "prerequisite",
+      "note": "段落写作中练习准确用词。"
+    },
+    {
+      "id": "edge_wr_5",
+      "sourceNodeId": "node_wr_argument",
+      "targetNodeId": "node_wr_revision",
+      "type": "prerequisite",
+      "note": "修改时先检查论证结构。"
+    },
+    {
+      "id": "edge_wr_6",
+      "sourceNodeId": "node_wr_vocab",
+      "targetNodeId": "node_wr_revision",
+      "type": "prerequisite",
+      "note": "润色阶段关注用词与风格。"
+    },
+    {
+      "id": "edge_wr_7",
+      "sourceNodeId": "node_wr_revision",
+      "targetNodeId": "node_wr_boss",
+      "type": "prerequisite",
+      "note": "长文发表前必须经过修改。"
+    },
+    {
+      "id": "edge_wr_8",
+      "sourceNodeId": "node_wr_argument",
+      "targetNodeId": "node_wr_boss",
+      "type": "prerequisite",
+      "note": "长篇写作的核心是论证。"
+    },
+    {
+      "id": "edge_wr_9",
+      "sourceNodeId": "node_wr_vocab",
+      "targetNodeId": "node_wr_transitions",
+      "type": "related",
+      "note": "衔接词也是用词风格的一部分。"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "xpPresets": {
+    "easy": 10,
+    "medium": 25,
+    "hard": 50,
+    "boss": 100
+  },
+  "levelThresholds": [0, 100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700],
+  "achievements": [
+    {
+      "id": "first_light",
+      "title": "第一束光",
+      "description": "点亮第 1 个节点",
+      "metric": "nodesLit",
+      "threshold": 1,
+      "icon": "sparkles"
+    },
+    {
+      "id": "streak_7",
+      "title": "七日不辍",
+      "description": "连续学习 7 天",
+      "metric": "streakDays",
+      "threshold": 7,
+      "icon": "flame"
+    },
+    {
+      "id": "domain_clear",
+      "title": "章节通关",
+      "description": "通关任意一个领域",
+      "metric": "domainsCleared",
+      "threshold": 1,
+      "icon": "flag"
+    },
+    {
+      "id": "nodes_50",
+      "title": "积少成多",
+      "description": "累计点亮 50 个节点",
+      "metric": "nodesLit",
+      "threshold": 50,
+      "icon": "trophy"
+    }
+  ],
+  "matching": {
+    "candidateLimit": 3,
+    "strongScore": 0.75,
+    "possibleScore": 0.45,
+    "noMatchBelow": 0.3
+  }
+}

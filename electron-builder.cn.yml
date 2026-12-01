@@ -1,0 +1,3 @@
+extends: ./electron-builder.yml
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
