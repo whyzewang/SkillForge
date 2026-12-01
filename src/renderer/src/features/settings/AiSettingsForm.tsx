@@ -140,7 +140,7 @@ export function AiSettingsForm({
             type="button"
             onClick={() => setEnabled((value) => !value)}
             className={cn(
-              'relative h-6 w-11 shrink-0 rounded-full border transition-colors',
+              'flex h-6 w-11 shrink-0 items-center rounded-full border p-0.5 transition-colors',
               enabled
                 ? 'border-accent-line bg-accent'
                 : 'border-line-strong bg-surface-hover'
@@ -149,10 +149,8 @@ export function AiSettingsForm({
             aria-label="启用 AI"
           >
             <span
-              className={cn(
-                'absolute left-0.5 top-0.5 h-4.5 w-4.5 rounded-full bg-white shadow transition-transform',
-                enabled ? 'translate-x-[20px]' : 'translate-x-0'
-              )}
+              className="h-4.5 w-4.5 rounded-full bg-white shadow transition-transform"
+              style={{ transform: enabled ? 'translateX(20px)' : 'translateX(0px)' }}
             />
           </button>
         </div>
