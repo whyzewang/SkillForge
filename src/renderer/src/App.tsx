@@ -13,6 +13,7 @@ import { RecoveryScreen } from './pages/RecoveryScreen'
 import { Settings } from './pages/Settings'
 import { useAppStore } from './stores/appStore'
 import { useThemeSync } from './lib/theme'
+import { primeAudio } from './features/sound/soundPlayer'
 
 export default function App(): React.JSX.Element {
   const phase = useAppStore((store) => store.phase)
@@ -26,6 +27,12 @@ export default function App(): React.JSX.Element {
   useEffect(() => {
     void bootstrap()
   }, [bootstrap])
+
+  useEffect(() => {
+    const unlock = (): void => primeAudio()
+    window.addEventListener('pointerdown', unlock, { once: true })
+    return () => window.removeEventListener('pointerdown', unlock)
+  }, [])
 
   return (
     <HashRouter>

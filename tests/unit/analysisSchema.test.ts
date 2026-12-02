@@ -96,7 +96,7 @@ describe('proposalActionSchema', () => {
     ).toBe(false)
   })
 
-  it('rejects create_domain plans outside 5–10 nodes', () => {
+  it('rejects create_domain plans outside 8–24 nodes', () => {
     const base = {
       actionId: 'act_5',
       type: 'create_domain',
@@ -112,13 +112,16 @@ describe('proposalActionSchema', () => {
         title: `节点 ${index + 1}`
       }))
 
-    expect(createDomainActionSchema.safeParse({ ...base, nodes: makeNodes(4) }).success).toBe(
+    expect(createDomainActionSchema.safeParse({ ...base, nodes: makeNodes(7) }).success).toBe(
       false
     )
-    expect(createDomainActionSchema.safeParse({ ...base, nodes: makeNodes(11) }).success).toBe(
+    expect(createDomainActionSchema.safeParse({ ...base, nodes: makeNodes(25) }).success).toBe(
       false
     )
-    expect(createDomainActionSchema.safeParse({ ...base, nodes: makeNodes(5) }).success).toBe(
+    expect(createDomainActionSchema.safeParse({ ...base, nodes: makeNodes(8) }).success).toBe(
+      true
+    )
+    expect(createDomainActionSchema.safeParse({ ...base, nodes: makeNodes(24) }).success).toBe(
       true
     )
   })

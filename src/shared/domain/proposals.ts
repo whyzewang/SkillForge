@@ -5,6 +5,10 @@ import type {
   CreateNodeAction,
   ProposalAction
 } from '../schema/analysis'
+import {
+  DOMAIN_PLAN_MAX_NODES,
+  DOMAIN_PLAN_MIN_NODES
+} from '../schema/analysis'
 import { DomainError } from './errors'
 import { applyLightUp, type LightUpTransition } from './lightUp'
 import { createDomain, createEdge, createNode } from './commands'
@@ -84,8 +88,14 @@ export function validateCreateDomainPlan(
     )
   }
 
-  if (action.nodes.length < 5 || action.nodes.length > 10) {
-    throw new DomainError('DOMAIN_PLAN_INVALID', '领域规划需要 5–10 个节点。')
+  if (
+    action.nodes.length < DOMAIN_PLAN_MIN_NODES ||
+    action.nodes.length > DOMAIN_PLAN_MAX_NODES
+  ) {
+    throw new DomainError(
+      'DOMAIN_PLAN_INVALID',
+      `领域规划需要 ${DOMAIN_PLAN_MIN_NODES}–${DOMAIN_PLAN_MAX_NODES} 个节点。`
+    )
   }
 
   const tempIds = new Set<string>()

@@ -7,9 +7,27 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-02
+
+### Added
+
+- 领域规划改为 12–24 个日粒度学习单元，按阶段分组；示例技能库同步细化。
+- 技能全图节点改为 116×116 方形卡片，图标在上、标题在下，布局更紧凑。
+- 技能全图按领域分块展示流程关系，领域边框显示名称与节点数。
+- 点亮音效：普通点亮、BOSS、领域通关、成就使用不同合成音色，可在设置中关闭或调节音量。
+
 ### Changed
 
+- 图谱连线按领域色区分；前置关系实线带箭头，关联关系虚线不带箭头。
+- 全图保持依赖流程布局，并为领域增加边框与标题，领域详情继续使用流程布局。
+- AI 日常分析不再推荐点亮宏观节点，宽泛主题会建议更具体的单日学习单元。
+- 领域规划默认最大输出 Token 提升为 4000。
+- 图谱页和领域页在宽屏下使用更宽的画布；领域节点列表在超宽屏下显示为三列。
 - 整理公开文档：新增架构说明、路线图、反馈入口与 AI 辅助开发说明。
+
+### Fixed
+
+- 修复领域规划输出较长时 JSON 被截断的问题；加入 `finish_reason=length` 检测、自动扩大输出预算和更紧凑的规划提示词。
 
 ## [1.1.0] - 2026-12-01
 
@@ -49,6 +67,7 @@
 - 领域 / 节点 / 关系增删改、示例技能库、JSON 导入导出。
 - 原子写入、备份恢复、导入前备份与 schema 迁移框架。
 
-[Unreleased]: https://github.com/whyzewang/SkillForge/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/whyzewang/SkillForge/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/whyzewang/SkillForge/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/whyzewang/SkillForge/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/whyzewang/SkillForge/tree/v1.0.0

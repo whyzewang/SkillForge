@@ -6,6 +6,14 @@ import {
   stageSchema
 } from './data'
 
+export const DOMAIN_PLAN_MIN_NODES = 8
+export const DOMAIN_PLAN_MAX_NODES = 24
+export const DOMAIN_PLAN_TARGET_MIN = 12
+export const DOMAIN_PLAN_TARGET_MAX = 16
+export const DOMAIN_PLAN_MAX_EDGES = 30
+export const DOMAIN_PLAN_MIN_OUTPUT_TOKENS = 4000
+export const ANALYSIS_MIN_OUTPUT_TOKENS = 4000
+
 export const learningInputSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('text'),
@@ -93,8 +101,11 @@ export const createDomainActionSchema = z.object({
   actionId: actionIdSchema,
   type: z.literal('create_domain'),
   domain: domainDraftSchema,
-  nodes: z.array(tempNodeDraftSchema).min(5).max(10),
-  edges: z.array(tempEdgeDraftSchema).max(30).default([]),
+  nodes: z
+    .array(tempNodeDraftSchema)
+    .min(DOMAIN_PLAN_MIN_NODES)
+    .max(DOMAIN_PLAN_MAX_NODES),
+  edges: z.array(tempEdgeDraftSchema).max(DOMAIN_PLAN_MAX_EDGES).default([]),
   confidence: z.number().min(0).max(1).default(0.5),
   reason: z.string().max(300).default('')
 })

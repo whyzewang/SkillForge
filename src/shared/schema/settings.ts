@@ -27,7 +27,9 @@ export const settingsFileSchema = z.object({
   ai: aiSettingsSchema,
   ui: z.object({
     reduceMotion: reduceMotionSchema,
-    theme: themeSchema.default('system')
+    theme: themeSchema.default('system'),
+    soundEnabled: z.boolean().default(true),
+    soundVolume: z.number().min(0).max(1).default(0.6)
   })
 })
 
@@ -40,7 +42,9 @@ export const settingsUpdateInputSchema = z.object({
   maxOutputTokens: z.number().int().min(100).max(8000),
   apiKey: z.string().max(500).nullable().optional(),
   reduceMotion: reduceMotionSchema,
-  theme: themeSchema.optional()
+  theme: themeSchema.optional(),
+  soundEnabled: z.boolean().optional(),
+  soundVolume: z.number().min(0).max(1).optional()
 })
 
 export type AiProvider = z.infer<typeof aiProviderSchema>
@@ -65,6 +69,8 @@ export interface PublicSettings {
   ui: {
     reduceMotion: z.infer<typeof reduceMotionSchema>
     theme: ThemeMode
+    soundEnabled: boolean
+    soundVolume: number
   }
 }
 
@@ -77,12 +83,14 @@ export const DEFAULT_SETTINGS: SettingsFile = {
     baseUrl: 'https://api.deepseek.com/v1',
     model: 'deepseek-chat',
     timeoutMs: 20_000,
-    maxOutputTokens: 2400,
+    maxOutputTokens: 4000,
     apiKey: null
   },
   ui: {
     reduceMotion: 'system',
-    theme: 'system'
+    theme: 'system',
+    soundEnabled: true,
+    soundVolume: 0.6
   }
 }
 
@@ -135,7 +143,9 @@ export function toPublicSettings(settings: SettingsFile): PublicSettings {
     },
     ui: {
       reduceMotion: settings.ui.reduceMotion,
-      theme: settings.ui.theme
+      theme: settings.ui.theme,
+      soundEnabled: settings.ui.soundEnabled,
+      soundVolume: settings.ui.soundVolume
     }
   }
 }

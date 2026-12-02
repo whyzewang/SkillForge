@@ -22,7 +22,7 @@ function baseState() {
   })
 }
 
-function rawPlan(nodeCount = 5, title = '量子力学'): RawDomainPlan {
+function rawPlan(nodeCount = 12, title = '量子力学'): RawDomainPlan {
   return {
     title,
     description: '测试领域',
@@ -131,7 +131,7 @@ describe('normalizeAnalysisResponse', () => {
     expect(valid.actions[0].type).toBe('create_domain')
 
     const tooShort = normalizeAnalysisResponse({
-      raw: rawAnalysis({ matches: [], createDomain: rawPlan(4) }),
+      raw: rawAnalysis({ matches: [], createDomain: rawPlan(7) }),
       state: baseState(),
       config: makeConfig(),
       analysisId: 'ana_test',
@@ -140,7 +140,7 @@ describe('normalizeAnalysisResponse', () => {
     expect(tooShort.actions).toHaveLength(0)
 
     const duplicateDomain = normalizeAnalysisResponse({
-      raw: rawAnalysis({ matches: [], createDomain: rawPlan(5, '测试领域') }),
+      raw: rawAnalysis({ matches: [], createDomain: rawPlan(8, '测试领域') }),
       state: baseState(),
       config: makeConfig(),
       analysisId: 'ana_test',
@@ -210,16 +210,16 @@ describe('normalizeNodeDraft', () => {
 describe('normalizeDomainPlan', () => {
   it('returns a valid plan', () => {
     const result = normalizeDomainPlan({ raw: rawPlan(), state: baseState() })
-    expect(result.nodes).toHaveLength(5)
+    expect(result.nodes).toHaveLength(12)
     expect(result.edges).toHaveLength(1)
   })
 
   it('rejects invalid node counts and duplicate domain titles', () => {
     expect(() =>
-      normalizeDomainPlan({ raw: rawPlan(4), state: baseState() })
+      normalizeDomainPlan({ raw: rawPlan(7), state: baseState() })
     ).toThrow()
     expect(() =>
-      normalizeDomainPlan({ raw: rawPlan(5, '测试领域'), state: baseState() })
+      normalizeDomainPlan({ raw: rawPlan(8, '测试领域'), state: baseState() })
     ).toThrow()
   })
 })

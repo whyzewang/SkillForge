@@ -56,7 +56,7 @@ function domainAction(overrides: Partial<CreateDomainAction> = {}): CreateDomain
       icon: 'book',
       color: '#5B9BD5'
     },
-    nodes: Array.from({ length: 5 }, (_, index) => ({
+    nodes: Array.from({ length: 8 }, (_, index) => ({
       tempId: `tmp_node_${index + 1}`,
       title: `节点 ${index + 1}`,
       aliases: [],
@@ -218,13 +218,13 @@ describe('applyProposalAction: create_domain', () => {
     expect(outcome.state.domains.find((item) => item.id === domainId)?.title).toBe(
       '新领域'
     )
-    expect(outcome.createdNodeIds).toHaveLength(5)
+    expect(outcome.createdNodeIds).toHaveLength(8)
     expect(outcome.createdEdgeIds).toHaveLength(1)
 
     const domainNodes = outcome.state.nodes.filter(
       (node) => node.domainId === domainId
     )
-    expect(domainNodes).toHaveLength(5)
+    expect(domainNodes).toHaveLength(8)
     const edge = outcome.state.edges.find(
       (item) => item.id === outcome.createdEdgeIds[0]
     )
@@ -278,7 +278,7 @@ describe('applyProposalAction: create_domain', () => {
     ).toThrowError(/临时节点 ID 重复/)
   })
 
-  it('rejects stale domains and node plans with fewer than five nodes', () => {
+  it('rejects stale domains and node plans outside the supported range', () => {
     expect(() =>
       applyProposalAction({
         state: baseState(),
@@ -289,9 +289,9 @@ describe('applyProposalAction: create_domain', () => {
     ).toThrowError(/领域/)
 
     const shortPlan = domainAction()
-    shortPlan.nodes = shortPlan.nodes.slice(0, 4)
+    shortPlan.nodes = shortPlan.nodes.slice(0, 7)
     expect(() =>
       applyProposalAction({ state: baseState(), action: shortPlan, config, now: NOW })
-    ).toThrowError(/5–10/)
+    ).toThrowError(/8–24/)
   })
 })

@@ -1,11 +1,16 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Crown, Flag, Sparkles, Star, X, Zap } from 'lucide-react'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useAppStore } from '../../stores/appStore'
 import { useUiStore } from '../../stores/uiStore'
 import { iconFor } from '../../lib/icons'
 import { cn } from '../../lib/format'
 import { cssColorVar } from '../../lib/theme'
+import type { CelebrationData } from '../../lib/reward'
+import { selectSoundCue } from '../sound/sound'
+import { playSoundCue } from '../sound/soundPlayer'
+
+const playedCelebrations = new WeakSet<CelebrationData>()
 
 function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia
@@ -17,10 +22,23 @@ export function CelebrationLayer(): React.JSX.Element {
   const celebration = useUiStore((store) => store.celebration)
   const clear = useUiStore((store) => store.clearCelebration)
   const settings = useAppStore((store) => store.settings)
+  const settingsRef = useRef(settings)
+  settingsRef.current = settings
 
   const motionSetting = settings?.ui.reduceMotion ?? 'system'
   const reduced =
     motionSetting === 'reduce' || (motionSetting === 'system' && prefersReducedMotion())
+
+  useEffect(() => {
+    if (!celebration || celebration.alreadyApplied) return
+    if (playedCelebrations.has(celebration)) return
+    playedCelebrations.add(celebration)
+
+    const ui = settingsRef.current?.ui
+    if (!ui?.soundEnabled) return
+    const cue = selectSoundCue(celebration)
+    if (cue) playSoundCue(cue, ui.soundVolume)
+  }, [celebration])
 
   useEffect(() => {
     if (!celebration) return

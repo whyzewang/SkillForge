@@ -1,5 +1,9 @@
 import type { GameConfig } from '../schema/config'
 import type { DataFile, Difficulty, Stage } from '../schema/data'
+import {
+  DOMAIN_PLAN_MAX_NODES,
+  DOMAIN_PLAN_MIN_NODES
+} from '../schema/analysis'
 import type {
   AnalysisResult,
   CreateDomainAction,
@@ -155,7 +159,12 @@ function buildCreateDomainAction(
   raw: RawDomainPlan,
   state: DataFile
 ): CreateDomainAction | null {
-  if (raw.nodes.length < 5 || raw.nodes.length > 10) return null
+  if (
+    raw.nodes.length < DOMAIN_PLAN_MIN_NODES ||
+    raw.nodes.length > DOMAIN_PLAN_MAX_NODES
+  ) {
+    return null
+  }
   const nodes: TempNodeDraft[] = raw.nodes.map((node, index) => ({
     ...normalizeDraft(node),
     tempId: node.tempId.trim() || `tmp_node_${index + 1}`
@@ -348,8 +357,13 @@ export function normalizeDomainPlan(input: {
   raw: RawDomainPlan
   state: DataFile
 }): DomainPlanResult {
-  if (input.raw.nodes.length < 5 || input.raw.nodes.length > 10) {
-    throw new Error('领域规划需要 5–10 个节点。')
+  if (
+    input.raw.nodes.length < DOMAIN_PLAN_MIN_NODES ||
+    input.raw.nodes.length > DOMAIN_PLAN_MAX_NODES
+  ) {
+    throw new Error(
+      `领域规划需要 ${DOMAIN_PLAN_MIN_NODES}–${DOMAIN_PLAN_MAX_NODES} 个节点。`
+    )
   }
   const nodes: TempNodeDraft[] = input.raw.nodes.map((node, index) => ({
     ...normalizeDraft(node),

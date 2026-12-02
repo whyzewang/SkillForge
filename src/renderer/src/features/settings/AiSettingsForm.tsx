@@ -31,7 +31,7 @@ export function AiSettingsForm({
   const [baseUrl, setBaseUrl] = useState('')
   const [model, setModel] = useState('')
   const [timeoutMs, setTimeoutMs] = useState('20000')
-  const [maxOutputTokens, setMaxOutputTokens] = useState('2400')
+  const [maxOutputTokens, setMaxOutputTokens] = useState('4000')
   const [keyInput, setKeyInput] = useState('')
   const [clearKey, setClearKey] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -76,7 +76,7 @@ export function AiSettingsForm({
       baseUrl: baseUrl.trim(),
       model: model.trim(),
       timeoutMs: Number(timeoutMs) || 20_000,
-      maxOutputTokens: Number(maxOutputTokens) || 2400,
+      maxOutputTokens: Number(maxOutputTokens) || 4000,
       ...(apiKey !== undefined ? { apiKey } : {})
     })
   }
@@ -237,7 +237,7 @@ export function AiSettingsForm({
           />
         </Field>
 
-        <Field label="最大输出 Token" hint="领域规划建议 2000 以上">
+        <Field label="最大输出 Token" hint="领域规划建议 4000；被截断时会自动尝试更高值">
           <TextInput
             type="number"
             min={100}

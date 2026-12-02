@@ -4,7 +4,15 @@ import {
   difficultySchema as sharedDifficultySchema,
   stageSchema as sharedStageSchema
 } from '@shared/schema/data'
-import { AiError, chatCompletion, type ChatMessage } from './aiClient'
+import {
+  DOMAIN_PLAN_MAX_EDGES,
+  DOMAIN_PLAN_MAX_NODES
+} from '@shared/schema/analysis'
+import {
+  AiError,
+  chatCompletionWithMeta,
+  type ChatMessage
+} from './aiClient'
 
 const aiDifficultySchema = z.enum(['easy', 'medium', 'hard', 'boss'])
 const aiStageSchema = z.enum(['beginner', 'elementary', 'intermediate', 'advanced']).nullable()
@@ -93,8 +101,8 @@ const rawDomainPlanSchema = z.object({
   description: z.string().max(500).default(''),
   icon: z.string().max(40).nullable().default(null),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default('#D89B3C'),
-  nodes: z.array(rawTempNodeSchema).max(12).default([]),
-  edges: z.array(rawTempEdgeSchema).max(30).default([])
+  nodes: z.array(rawTempNodeSchema).max(DOMAIN_PLAN_MAX_NODES).default([]),
+  edges: z.array(rawTempEdgeSchema).max(DOMAIN_PLAN_MAX_EDGES).default([])
 })
 
 export const aiAnalysisResponseSchema = z.object({
@@ -132,6 +140,10 @@ export type AiAnalysisRaw = z.infer<typeof aiAnalysisResponseSchema>
 export type AiNodeDraftRaw = z.infer<typeof aiNodeDraftResponseSchema>
 export type AiDomainPlanRaw = z.infer<typeof aiDomainPlanResponseSchema>
 
+function nextTokenLimit(current: number | undefined, fallback: number): number {
+  return Math.min(Math.max((current ?? fallback) + 2000, 6000), 8000)
+}
+
 export async function requestStructuredJson<S extends z.ZodType>(
   schema: S,
   messages: ChatMessage[],
@@ -140,32 +152,63 @@ export async function requestStructuredJson<S extends z.ZodType>(
   maxTokens?: number
 ): Promise<z.infer<S>> {
   let lastError = ''
+  let tokenLimit = maxTokens
+  let retryInstruction =
+    '上一次输出无法解析。请只输出一个合法 JSON 对象，严格遵守 system 中给出的 schema，不要 Markdown。'
 
   for (let attempt = 0; attempt < 2; attempt += 1) {
-    const reply = await chatCompletion({
-      settings,
-      apiKey,
-      maxTokens,
-      messages:
-        attempt === 0
-          ? messages
-          : [
-              ...messages,
-              {
-                role: 'user',
-                content:
-                  '上一次输出无法解析。请只输出一个合法 JSON 对象，严格遵守 system 中给出的 schema，不要 Markdown。'
-              }
-            ]
-    })
+    let reply: Awaited<ReturnType<typeof chatCompletionWithMeta>>
+    try {
+      reply = await chatCompletionWithMeta({
+        settings,
+        apiKey,
+        maxTokens: tokenLimit,
+        messages:
+          attempt === 0 ? messages : [...messages, { role: 'user', content: retryInstruction }]
+      })
+    } catch (error) {
+      if (error instanceof AiError && error.code === 'AI_TRUNCATED' && attempt === 0) {
+        tokenLimit = nextTokenLimit(tokenLimit, settings.maxOutputTokens)
+        retryInstruction =
+          '上一次输出被截断。请减少节点数量、压缩 description 和 aliases，只输出紧凑且完整的 JSON。'
+        continue
+      }
+      throw error
+    }
+
+    if (reply.finishReason === 'length') {
+      if (attempt === 0) {
+        tokenLimit = nextTokenLimit(tokenLimit, settings.maxOutputTokens)
+        retryInstruction =
+          '上一次输出被截断。请减少节点数量、压缩 description 和 aliases，只输出紧凑且完整的 JSON。'
+        continue
+      }
+      throw new AiError(
+        'AI_TRUNCATED',
+        'AI 输出达到长度上限，请减少节点数量或提高设置中的最大输出 Token。'
+      )
+    }
 
     try {
-      const parsed = schema.safeParse(extractFirstJsonObject(reply))
+      const parsed = schema.safeParse(extractFirstJsonObject(reply.content))
       if (parsed.success) return parsed.data
       lastError = parsed.error.issues.map((issue) => issue.message).join('；')
     } catch (error) {
       lastError = (error as Error).message
+      if (attempt === 0 && /JSON 不完整/.test(lastError)) {
+        tokenLimit = nextTokenLimit(tokenLimit, settings.maxOutputTokens)
+        retryInstruction =
+          '上一次输出被截断。请减少节点数量、压缩 description 和 aliases，只输出紧凑且完整的 JSON。'
+        continue
+      }
     }
+  }
+
+  if (/JSON 不完整/.test(lastError)) {
+    throw new AiError(
+      'AI_TRUNCATED',
+      'AI 输出被截断，JSON 不完整。请减少节点数量或提高设置中的最大输出 Token。'
+    )
   }
 
   throw new AiError(

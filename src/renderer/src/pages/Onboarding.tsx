@@ -208,7 +208,7 @@ export function Onboarding(): React.JSX.Element {
                     primary
                     icon={Sparkles}
                     title="让 AI 规划第一个领域"
-                    description="输入一个学习目标，AI 生成 5–10 个节点和前置关系，你可以修改后创建。"
+                    description="输入一个学习目标，AI 生成 12–24 个日粒度学习单元和前置关系，你可以修改后创建。"
                     busy={false}
                     disabled={busy !== null}
                     onClick={() => setDomainPlanOpen(true)}

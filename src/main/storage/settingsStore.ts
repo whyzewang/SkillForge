@@ -86,7 +86,9 @@ export class SettingsStore {
       },
       ui: {
         reduceMotion: input.reduceMotion,
-        theme: input.theme ?? this.settings.ui.theme
+        theme: input.theme ?? this.settings.ui.theme,
+        soundEnabled: input.soundEnabled ?? this.settings.ui.soundEnabled,
+        soundVolume: input.soundVolume ?? this.settings.ui.soundVolume
       }
     }
 

@@ -72,8 +72,13 @@ export function DomainDetail(): React.JSX.Element {
     [state, domainNodes]
   )
   const graph = useMemo(
-    () => layoutDomain(domainNodes, domainEdges),
-    [domainNodes, domainEdges]
+    () =>
+      layoutDomain(
+        domainNodes,
+        domainEdges,
+        domain ? domainAccentColor(domain.color, resolvedTheme) : undefined
+      ),
+    [domainNodes, domainEdges, domain, resolvedTheme]
   )
 
   if (!state || !domain) {
@@ -336,7 +341,7 @@ export function DomainDetail(): React.JSX.Element {
                   </span>
                   <div className="h-px flex-1 bg-surface-hover" />
                 </div>
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="grid gap-2 sm:grid-cols-2 2xl:grid-cols-3">
                   {list.map((node) => (
                     <NodeCard key={node.id} node={node} onOpen={setDrawerNodeId} />
                   ))}

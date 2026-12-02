@@ -91,6 +91,8 @@ type SettingsPatch = Partial<
     SettingsUpdateInput,
     | 'theme'
     | 'reduceMotion'
+    | 'soundEnabled'
+    | 'soundVolume'
     | 'enabled'
     | 'provider'
     | 'baseUrl'
@@ -114,6 +116,8 @@ export function buildSettingsUpdate(
     maxOutputTokens: settings.ai.maxOutputTokens,
     reduceMotion: settings.ui.reduceMotion,
     theme: settings.ui.theme,
+    soundEnabled: settings.ui.soundEnabled,
+    soundVolume: settings.ui.soundVolume,
     ...patch
   }
 }

@@ -7,7 +7,11 @@ import type {
   LearningInput,
   NodeDraftResult
 } from '@shared/schema/analysis'
-import { learningInputText } from '@shared/schema/analysis'
+import {
+  ANALYSIS_MIN_OUTPUT_TOKENS,
+  DOMAIN_PLAN_MIN_OUTPUT_TOKENS,
+  learningInputText
+} from '@shared/schema/analysis'
 import { localDateOf } from '@shared/domain/streak'
 import { localMatch } from '@shared/matching/localMatcher'
 import {
@@ -143,7 +147,8 @@ export async function analyzeLearning(input: {
       aiAnalysisResponseSchema,
       messages,
       input.settings,
-      input.apiKey
+      input.apiKey,
+      Math.max(input.settings.maxOutputTokens, ANALYSIS_MIN_OUTPUT_TOKENS)
     )
     return normalizeAnalysisResponse({
       raw,
@@ -274,7 +279,7 @@ export async function aiPlanDomain(input: {
       }),
       input.settings,
       input.apiKey,
-      Math.max(input.settings.maxOutputTokens, 2400)
+      Math.max(input.settings.maxOutputTokens, DOMAIN_PLAN_MIN_OUTPUT_TOKENS)
     )
     return normalizeDomainPlan({ raw, state: input.state })
   } catch (error) {

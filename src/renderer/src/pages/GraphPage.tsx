@@ -8,12 +8,15 @@ import { NodeDetailDrawer } from '../features/node/NodeDetailDrawer'
 import { ConfirmLightUpDialog } from '../features/node/ConfirmLightUpDialog'
 import { NodeEditorDialog } from '../features/editor/NodeEditorDialog'
 import { cn } from '../lib/format'
+import { domainAccentColor } from '../lib/theme'
 import { useAppStore } from '../stores/appStore'
+import { useUiStore } from '../stores/uiStore'
 
 type LitFilter = 'all' | 'lit' | 'unlit'
 
 export function GraphPage(): React.JSX.Element {
   const state = useAppStore((store) => store.state)
+  const resolvedTheme = useUiStore((store) => store.resolvedTheme)
   const [domainFilter, setDomainFilter] = useState<string>('all')
   const [litFilter, setLitFilter] = useState<LitFilter>('all')
   const [drawerNodeId, setDrawerNodeId] = useState<string | null>(null)
@@ -39,17 +42,33 @@ export function GraphPage(): React.JSX.Element {
     )
   }, [state, filteredNodes])
 
+  const accents = useMemo(
+    () =>
+      Object.fromEntries(
+        (state?.domains ?? []).map((domain) => [
+          domain.id,
+          domainAccentColor(domain.color, resolvedTheme)
+        ])
+      ),
+    [state?.domains, resolvedTheme]
+  )
+
   const graph = useMemo(() => {
     if (!state) return { nodes: [], edges: [] }
     const domains = state.domains.filter((domain) =>
       filteredNodes.some((node) => node.domainId === domain.id)
     )
-    return layoutAllDomains({
-      domains,
-      nodes: filteredNodes,
-      edges: filteredEdges
-    })
-  }, [state, filteredNodes, filteredEdges])
+    return layoutAllDomains(
+      {
+        domains,
+        nodes: filteredNodes,
+        edges: filteredEdges
+      },
+      { accents }
+    )
+  }, [state, filteredNodes, filteredEdges, accents])
+
+  const fitKey = `${domainFilter}|${litFilter}|${filteredNodes.length}`
 
   if (!state) return <></>
 
@@ -138,6 +157,7 @@ export function GraphPage(): React.JSX.Element {
           edges={graph.edges}
           onSelectNode={setDrawerNodeId}
           minimap
+          fitKey={fitKey}
           className="h-[calc(100vh-292px)] min-h-[460px]"
         />
       )}
@@ -145,11 +165,11 @@ export function GraphPage(): React.JSX.Element {
       <div className="flex flex-wrap items-center gap-4 text-[11px] text-fg-subtle">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-px w-5 bg-fg-subtle" />
-          前置关系
+          前置关系（实线箭头）
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-px w-5 border-t border-dashed border-fg-subtle" />
-          关联关系
+          关联关系（虚线无箭头）
         </span>
         <span className="text-fg-subtle">|</span>
         <span>金色节点 = 已点亮</span>

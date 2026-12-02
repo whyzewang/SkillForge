@@ -5,7 +5,9 @@ import { createServer } from 'node:http'
 
 const PORT = Number(process.env.MOCK_AI_PORT ?? 8787)
 const BAD_ONCE = process.env.MOCK_BAD_ONCE === '1'
+const TRUNCATE_ONCE = process.env.MOCK_TRUNCATE_ONCE === '1'
 let badEmitted = false
+let truncateEmitted = false
 let requestCount = 0
 
 function readBody(request) {
@@ -41,63 +43,72 @@ function domainPlan(text, existingDomains = []) {
   if (existingDomains.some((domain) => domain.title === title)) {
     title = `${title}进阶`
   }
-  const titles = ['基础概念', '核心方法', '典型例题', '进阶技巧', '综合应用', '最终项目']
-  const stages = ['beginner', 'beginner', 'elementary', 'intermediate', 'advanced', 'advanced']
-  const difficulties = ['easy', 'easy', 'medium', 'medium', 'hard', 'boss']
+  const titles = [
+    '概念地图',
+    '环境与工具',
+    '基础操作',
+    '核心概念',
+    '第一个小练习',
+    '常见错误',
+    '进阶方法',
+    '组合练习',
+    '小项目',
+    '复盘与优化',
+    '综合挑战',
+    '最终项目'
+  ]
+  const stages = [
+    'beginner',
+    'beginner',
+    'beginner',
+    'elementary',
+    'elementary',
+    'elementary',
+    'intermediate',
+    'intermediate',
+    'intermediate',
+    'advanced',
+    'advanced',
+    'advanced'
+  ]
+  const difficulties = [
+    'easy',
+    'easy',
+    'easy',
+    'medium',
+    'medium',
+    'medium',
+    'medium',
+    'hard',
+    'hard',
+    'hard',
+    'hard',
+    'boss'
+  ]
   const nodes = titles.map((nodeTitle, index) => ({
     tempId: `tmp_node_${index + 1}`,
     title: `${base.slice(0, 14)} · ${nodeTitle}`,
     aliases: index === 0 ? [base] : [],
-    description: `围绕「${base}」的${nodeTitle}。`,
+    description: `围绕「${base}」的${nodeTitle}，可在一天内完成。`,
     icon: null,
     difficulty: difficulties[index],
     xp: null,
     stage: stages[index]
   }))
-  const edges = [
-    {
-      tempId: 'tmp_edge_1',
-      sourceTempId: 'tmp_node_1',
-      targetTempId: 'tmp_node_2',
-      type: 'prerequisite',
-      note: ''
-    },
-    {
-      tempId: 'tmp_edge_2',
-      sourceTempId: 'tmp_node_2',
-      targetTempId: 'tmp_node_3',
-      type: 'prerequisite',
-      note: ''
-    },
-    {
-      tempId: 'tmp_edge_3',
-      sourceTempId: 'tmp_node_3',
-      targetTempId: 'tmp_node_4',
-      type: 'prerequisite',
-      note: ''
-    },
-    {
-      tempId: 'tmp_edge_4',
-      sourceTempId: 'tmp_node_4',
-      targetTempId: 'tmp_node_5',
-      type: 'prerequisite',
-      note: ''
-    },
-    {
-      tempId: 'tmp_edge_5',
-      sourceTempId: 'tmp_node_5',
-      targetTempId: 'tmp_node_6',
-      type: 'prerequisite',
-      note: ''
-    },
-    {
-      tempId: 'tmp_edge_6',
-      sourceTempId: 'tmp_node_2',
-      targetTempId: 'tmp_node_4',
-      type: 'related',
-      note: ''
-    }
-  ]
+  const edges = Array.from({ length: titles.length - 1 }, (_, index) => ({
+    tempId: `tmp_edge_${index + 1}`,
+    sourceTempId: `tmp_node_${index + 1}`,
+    targetTempId: `tmp_node_${index + 2}`,
+    type: 'prerequisite',
+    note: ''
+  }))
+  edges.push({
+    tempId: `tmp_edge_${edges.length + 1}`,
+    sourceTempId: 'tmp_node_2',
+    targetTempId: 'tmp_node_4',
+    type: 'related',
+    note: ''
+  })
   return {
     title,
     description: `围绕「${base}」的入门到进阶路径。`,
@@ -238,9 +249,15 @@ const server = createServer(async (request, response) => {
       content = JSON.stringify({ ok: true })
     }
 
+    let finishReason = 'stop'
     if (BAD_ONCE && !badEmitted) {
       badEmitted = true
       content = '```json\n{ this is not valid json\n```'
+    }
+    if (TRUNCATE_ONCE && !truncateEmitted) {
+      truncateEmitted = true
+      content = content.slice(0, Math.max(40, Math.floor(content.length * 0.6)))
+      finishReason = 'length'
     }
 
     console.log(
@@ -248,7 +265,7 @@ const server = createServer(async (request, response) => {
     )
 
     const body = JSON.stringify({
-      choices: [{ message: { role: 'assistant', content } }]
+      choices: [{ message: { role: 'assistant', content }, finish_reason: finishReason }]
     })
     response.writeHead(200, {
       'Content-Type': 'application/json',

@@ -6,6 +6,7 @@ import { Check, Database, FolderOpen, Upload, Download, Sparkles } from 'lucide-
 import { Button } from '../components/common/Button'
 import { Field, Select } from '../components/common/Form'
 import { AiSettingsForm } from '../features/settings/AiSettingsForm'
+import { SoundSection } from '../features/settings/SoundSection'
 import { ImportPreviewDialog } from '../features/data/ImportPreviewDialog'
 import { bridge, errorMessage, unwrap } from '../lib/api'
 import { buildSettingsUpdate } from '../lib/theme'
@@ -89,6 +90,8 @@ export function Settings(): React.JSX.Element {
       </section>
 
       <ThemeSection />
+
+      <SoundSection />
 
       <section className="rounded-2xl border border-line bg-surface p-5">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">

@@ -22,12 +22,17 @@ function endpointOf(baseUrl: string): string {
   return `${trimmed}/chat/completions`
 }
 
-export async function chatCompletion(input: {
+export interface ChatCompletionResult {
+  content: string
+  finishReason: string | null
+}
+
+export async function chatCompletionWithMeta(input: {
   settings: AiSettings
   apiKey: string | null
   messages: ChatMessage[]
   maxTokens?: number
-}): Promise<string> {
+}): Promise<ChatCompletionResult> {
   const { settings, apiKey, messages } = input
 
   if (!settings.baseUrl.trim() || !settings.model.trim()) {
@@ -75,13 +80,21 @@ export async function chatCompletion(input: {
     }
 
     const payload = (await response.json()) as {
-      choices?: Array<{ message?: { content?: unknown } }>
+      choices?: Array<{
+        message?: { content?: unknown }
+        finish_reason?: string | null
+      }>
     }
-    const content = payload.choices?.[0]?.message?.content
+    const choice = payload.choices?.[0]
+    const content = choice?.message?.content
     if (typeof content !== 'string' || content.trim() === '') {
       throw new AiError('AI_EMPTY', 'AI 返回了空内容。')
     }
-    return content
+    return {
+      content,
+      finishReason:
+        typeof choice?.finish_reason === 'string' ? choice.finish_reason : null
+    }
   } catch (error) {
     if (controller.signal.aborted) {
       throw new AiError('AI_TIMEOUT', 'AI 请求超时，请稍后重试或检查网络。')
@@ -91,6 +104,16 @@ export async function chatCompletion(input: {
   } finally {
     clearTimeout(timer)
   }
+}
+
+export async function chatCompletion(input: {
+  settings: AiSettings
+  apiKey: string | null
+  messages: ChatMessage[]
+  maxTokens?: number
+}): Promise<string> {
+  const result = await chatCompletionWithMeta(input)
+  return result.content
 }
 
 export function requireApiKey(settings: AiSettings, apiKey: string | null): string | null {

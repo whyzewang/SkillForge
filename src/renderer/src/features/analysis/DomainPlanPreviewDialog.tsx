@@ -5,6 +5,11 @@ import type {
   TempEdgeDraft,
   TempNodeDraft
 } from '@shared/schema/analysis'
+import {
+  DOMAIN_PLAN_MAX_EDGES,
+  DOMAIN_PLAN_MAX_NODES,
+  DOMAIN_PLAN_MIN_NODES
+} from '@shared/schema/analysis'
 import type { ProposalApplyResult } from '@shared/schema/ipc'
 import { Sparkles, Trash2 } from 'lucide-react'
 import { Button } from '../../components/common/Button'
@@ -144,12 +149,12 @@ export function DomainPlanPreviewDialog({
   }
 
   const addNode = (): void => {
-    if (nodes.length >= 10) return
+    if (nodes.length >= DOMAIN_PLAN_MAX_NODES) return
     setNodes((current) => [...current, blankNode(current.length)])
   }
 
   const addEdge = (): void => {
-    if (nodes.length < 2 || edges.length >= 30) return
+    if (nodes.length < 2 || edges.length >= DOMAIN_PLAN_MAX_EDGES) return
     setEdges((current) => [
       ...current,
       {
@@ -173,8 +178,13 @@ export function DomainPlanPreviewDialog({
     if (!domainTitle.trim()) {
       errors.push('请填写领域名称。')
     }
-    if (nodes.length < 5 || nodes.length > 10) {
-      errors.push('领域规划需要 5–10 个节点。')
+    if (
+      nodes.length < DOMAIN_PLAN_MIN_NODES ||
+      nodes.length > DOMAIN_PLAN_MAX_NODES
+    ) {
+      errors.push(
+        `领域规划需要 ${DOMAIN_PLAN_MIN_NODES}–${DOMAIN_PLAN_MAX_NODES} 个节点。`
+      )
     }
     if (nodes.some((node) => !node.title.trim())) {
       errors.push('每个节点都需要标题。')
@@ -340,9 +350,14 @@ export function DomainPlanPreviewDialog({
           <div>
             <div className="mb-2 flex items-center justify-between">
               <p className="text-xs font-medium text-fg-secondary">
-                节点 ({nodes.length}/5–10)
+                节点 ({nodes.length}/{DOMAIN_PLAN_MIN_NODES}–{DOMAIN_PLAN_MAX_NODES})
               </p>
-              <Button size="sm" variant="ghost" onClick={addNode} disabled={nodes.length >= 10}>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={addNode}
+                disabled={nodes.length >= DOMAIN_PLAN_MAX_NODES}
+              >
                 + 添加节点
               </Button>
             </div>
@@ -399,7 +414,7 @@ export function DomainPlanPreviewDialog({
                     <button
                       type="button"
                       onClick={() => removeNode(node.tempId)}
-                      disabled={nodes.length <= 5}
+                      disabled={nodes.length <= DOMAIN_PLAN_MIN_NODES}
                       className="rounded-md p-1 text-fg-muted transition hover:bg-danger-soft hover:text-danger disabled:opacity-30"
                       aria-label="删除节点"
                     >
@@ -427,7 +442,7 @@ export function DomainPlanPreviewDialog({
                 size="sm"
                 variant="ghost"
                 onClick={addEdge}
-                disabled={nodes.length < 2 || edges.length >= 30}
+                disabled={nodes.length < 2 || edges.length >= DOMAIN_PLAN_MAX_EDGES}
               >
                 + 添加关系
               </Button>

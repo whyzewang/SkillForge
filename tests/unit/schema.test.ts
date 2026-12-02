@@ -27,7 +27,7 @@ describe('sample library', () => {
     expect(parsed.ok).toBe(true)
     if (!parsed.ok) return
     expect(parsed.data.domains).toHaveLength(3)
-    expect(parsed.data.nodes).toHaveLength(22)
+    expect(parsed.data.nodes).toHaveLength(39)
     const bosses = parsed.data.nodes.filter((node) => node.difficulty === 'boss')
     expect(bosses).toHaveLength(3)
     const domainsWithBoss = new Set(bosses.map((node) => node.domainId))
@@ -43,7 +43,7 @@ describe('sample library', () => {
       parsed.data,
       now
     )
-    expect(state.nodes).toHaveLength(22)
+    expect(state.nodes).toHaveLength(39)
     expect(state.activity).toHaveLength(0)
     expect(state.nodes.every((node) => node.litAt === null)).toBe(true)
     expect(parseDataFile(state).ok).toBe(true)
